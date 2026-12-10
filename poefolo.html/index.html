@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sravanthi | Python Full Stack Developer</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: rgba(16, 16, 20, 0.72);
+      --surface-strong: rgba(14, 14, 18, 0.84);
+      --accent: #ff5b1f;
+      --accent-soft: #ff7a45;
+      --text: #ffffff;
+      --muted: #b4b4c0;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Full-viewport scroll animation behind all content */
+    #scrollCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 2.5vw, 36px);
+    }
+
+    /* Navigation matching reference header */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      background: linear-gradient(to bottom, rgba(9, 9, 11, 0.72), rgba(9, 9, 11, 0));
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 6px 6px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .pill-btn--light {
+      background: #ffffff;
+      color: #09090b;
+    }
+
+    .pill-btn--orange {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(255, 91, 31, 0.28);
+    }
+
+    .pill-btn--orange:hover {
+      background: var(--accent-soft);
+    }
+
+    .pill-btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .pill-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .pill-btn--light .pill-arrow {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .pill-btn--orange .pill-arrow {
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* All sections sit directly over the scroll animation */
+    section {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+
+    /* Hero section matching reference layout */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 0 56px;
+    }
+
+    .hero-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: end;
+      gap: 48px;
+    }
+
+    .hero-eyebrow {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.78);
+    }
+
+    .hero-aside {
+      max-width: 440px;
+      justify-self: end;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.88);
+    }
+
+    .hero-aside h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .hero-aside p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.55;
+    }
+
+    /* 4 numbered pillars at bottom of hero */
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pillar-item {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+
+    .pillar-num {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Strip bar directly below hero (skills showcase matching brand strip) */
+    .strip-section {
+      padding: 20px 0 56px;
+    }
+
+    .strip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 26px 34px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .strip-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+      min-width: 150px;
+    }
+
+    .strip-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 28px;
+      flex: 1;
+    }
+
+    .strip-skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .strip-skill svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .strip-pct {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Behind the Code / About + Projects Showcase matching lower half of reference */
+    .showcase-section {
+      padding: 72px 0 80px;
+    }
+
+    .split-header {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 52px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.88);
+    }
+
+    .eyebrow {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .display-heading {
+      font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .split-copy p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cta-caption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 180px;
+      line-height: 1.4;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 3-Column Rounded Card Grid matching reference showcase */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 91, 31, 0.45);
+    }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, rgba(255, 91, 31, 0.14), rgba(24, 24, 29, 0.9));
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+      filter: grayscale(0%);
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      text-transform: capitalize;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-link {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.25s ease;
+    }
+
+    .card-link:hover {
+      color: var(--text);
+    }
+
+    /* Academics & B.Tech Tables over scroll animation */
+    .academics-section {
+      padding: 64px 0 80px;
+    }
+
+    .section-header-compact {
+      margin-bottom: 28px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.88);
+    }
+
+    .table-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: 48px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.92rem;
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 56px 0 88px;
+    }
+
+    .contact-card {
+      background: var(--surface-strong);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+    }
+
+    .contact-item h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 26px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: rgba(9, 9, 11, 0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Subtle smooth reveal for blocks as you scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-main,
+      .split-header {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-aside {
+        justify-self: start;
+      }
+
+      .hero-pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .strip-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .strip-items {
+        justify-content: flex-start;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        right: 20px;
+        background: rgba(14, 14, 18, 0.94);
+        backdrop-filter: blur(14px);
+        padding: 18px 22px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        gap: 14px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-right .pill-btn {
+        display: none;
+      }
+
+      .hero-pillars,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="scrollCanvas" aria-hidden="true"></canvas>
+
+  <nav>
+    <div class="container nav-flex">
+      <a href="#home" class="logo">Sravanthi</a>
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+        <a href="#contact" class="pill-btn pill-btn--light">
+          <span>Get in touch</span>
+          <span class="pill-arrow">→</span>
+        </a>
+        <button class="menu-btn" aria-label="Toggle Menu" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section matching reference layout directly over scroll animation -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-main">
+        <div>
+          <p class="hero-eyebrow">Hey, I'm Sravanthi</p>
+          <h1>Python Full Stack<br>Developer</h1>
+        </div>
+        <div class="hero-aside">
+          <h2>Great code should<br>feel invisible.</h2>
+          <p>From backend architecture to clean, responsive interfaces, I build web applications that connect and convert.</p>
+        </div>
+      </div>
+
+      <div class="hero-pillars">
+        <div class="pillar-item">
+          <span class="pillar-num">#01</span>
+          <span class="pillar-title">Python &amp; Django</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">#02</span>
+          <span class="pillar-title">Frontend UI &amp; CSS</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">#03</span>
+          <span class="pillar-title">SQL &amp; Databases</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">#04</span>
+          <span class="pillar-title">Full Stack Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Strip Bar matching reference brand strip -->
+  <section class="strip-section" id="skills">
+    <div class="container">
+      <div class="strip-bar reveal">
+        <div class="strip-label">Core Technologies<br>I've Mastered</div>
+        <div class="strip-items">
+          <div class="strip-skill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+            <span>HTML</span>
+            <span class="strip-pct">100%</span>
+          </div>
+          <div class="strip-skill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h12l-6 8 6 8H6l6-8z"/></svg>
+            <span>CSS</span>
+            <span class="strip-pct">95%</span>
+          </div>
+          <div class="strip-skill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18V3z" fill="currentColor"/></svg>
+            <span>JavaScript</span>
+            <span class="strip-pct">90%</span>
+          </div>
+          <div class="strip-skill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+            <span>Bootstrap</span>
+            <span class="strip-pct">90%</span>
+          </div>
+          <div class="strip-skill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+            <span>Python</span>
+            <span class="strip-pct">90%</span>
+          </div>
+          <div class="strip-skill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/></svg>
+            <span>SQL</span>
+            <span class="strip-pct">100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Projects Showcase matching "Behind the Designs" + 3-card row -->
+  <section class="showcase-section" id="about">
+    <div class="container">
+      <div class="split-header reveal">
+        <div>
+          <p class="eyebrow">Behind the Code</p>
+          <h2 class="display-heading">Shaping<br>Experiences That<br>Make Life Simpler</h2>
+        </div>
+        <div class="split-copy">
+          <p>I'm a Python Full Stack Developer focused on building clean, responsive web applications with Python, Django, HTML, CSS, JavaScript, and SQL that solve real-world problems.</p>
+          <div class="cta-row">
+            <span class="cta-caption">Let's Build Something Meaningful Together</span>
+            <div class="cta-actions">
+              <a href="D:\images\resume\Vallapu_Sravanthi_Resume-1.pdf" class="pill-btn pill-btn--ghost" download>View Resume</a>
+              <a href="#contact" class="pill-btn pill-btn--orange">
+                <span>Get in touch</span>
+                <span class="pill-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-grid" id="projects">
+        <div class="card reveal">
+          <div class="card-media">
+            <img src="D:\images\travel the world.jpg" alt="Travel website">
+          </div>
+          <div class="card-body">
+            <h3>Travel Website</h3>
+            <p>A responsive travel website built using HTML, CSS, and JavaScript.</p>
+            <a href="D:\images\reavel.jpg" class="card-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=600&h=400&q=80" alt="To-Do app">
+          </div>
+          <div class="card-body">
+            <h3>To-Do App</h3>
+            <p>A simple and interactive To-Do App to manage daily tasks efficiently.</p>
+            <a href="D:\images\todolist.jpg" class="card-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-media">
+            <img src="D:\images\assign4.jpeg" alt="Menu card">
+          </div>
+          <div class="card-body">
+            <h3>Menu Card</h3>
+            <p>Explore the menu and enjoy a memorable dining experience with every bite.</p>
+            <a href="D:\images\assign4.jpeg" class="card-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-media">
+            <img src="D:\images\music.jpg" alt="Music">
+          </div>
+          <div class="card-body">
+            <h3>Music</h3>
+            <p>Music is the universal art form of arranging sounds through elements like melody, rhythm, harmony, and timbre to express human emotions and cultural identity.</p>
+            <a href="D:\shri.html" class="card-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-media">
+            <img src="D:\images\login.jpg" alt="Login Page">
+          </div>
+          <div class="card-body">
+            <h3>Login Page</h3>
+            <p>A login page is a digital gateway where users enter credentials like a username and password to access a secure system, application, or website.</p>
+            <a href="C:\Users\Sravanthi\Desktop\HTML\css assign 7.html" class="card-link">View Project →</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-media">
+            <img src="C:\Users\Sravanthi\Desktop\assignment7.jpeg" alt="Cars">
+          </div>
+          <div class="card-body">
+            <h3>Cars</h3>
+            <p>The automotive market offers a vast ecosystem categorized by body types, price segments, and popular brands. In India, the market is primarily driven by leading manufacturers like Maruti Suzuki, Tata Motors, and Hyundai.</p>
+            <a href="C:\Users\Sravanthi\Desktop\assignment7.jpeg" class="card-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Details & B.Tech Projects over scroll animation -->
+  <section class="academics-section" id="academics">
+    <div class="container">
+      <div class="section-header-compact reveal">
+        <p class="eyebrow">Education</p>
+        <h2 class="display-heading">Academic Details</h2>
+      </div>
+      <div class="table-card reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>School/College</th>
+              <th>Year of Graduation</th>
+              <th>CGPA</th>
+              <th>Location/Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B.Tech</td>
+              <td>Sri Venkateswara Engineering College</td>
+              <td>2026</td>
+              <td>8.1</td>
+              <td>Suryapet, Telangana</td>
+            </tr>
+            <tr>
+              <td>Intermediate</td>
+              <td>TSRJC/Girls</td>
+              <td>2022</td>
+              <td>7.8</td>
+              <td>Nadigudem, Kodad</td>
+            </tr>
+            <tr>
+              <td>SSC</td>
+              <td>Robert-L-Robinson Memorial High School</td>
+              <td>2020</td>
+              <td>10</td>
+              <td>Madugulapalli, Miryalaguda</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-header-compact reveal">
+        <p class="eyebrow">Research &amp; Engineering</p>
+        <h2 class="display-heading">Projects During B.Tech</h2>
+      </div>
+      <div class="table-card reveal" style="margin-bottom: 0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Documents</th>
+              <th>Certificates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Drone and UAV Detection for Security Applications Using Deep Learning</td>
+              <td><a href="C:\Users\Sravanthi\Documents\Document data.pdf" class="card-link" target="_blank">📄 Document PDF</a></td>
+              <td><a href="C:\Users\Sravanthi\Documents\V SRAVS TRUE DRONE.pdf" class="card-link" target="_blank">🏆 Certificate</a></td>
+            </tr>
+            <tr>
+              <td>Milk Quality Analyzer Using Smart Sensors</td>
+              <td><a href="C:\Users\Sravanthi\Downloads\Milk Quality Monitoring Using IoT-DOC[1] EDITED (1).pdf" class="card-link" target="_blank">📄 Document PDF</a></td>
+              <td><a href="C:\Users\Sravanthi\Documents\V SRAVS TRUE.pdf" class="card-link" target="_blank">🏆 Certificate</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="display-heading" style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 24px;">Get In Touch</h2>
+          <div class="contact-info">
+            <div class="contact-item">
+              <h4>Contact Me</h4>
+              <p>+91 67428 79579</p>
+            </div>
+            <div class="contact-item">
+              <h4>Mail Me</h4>
+              <a href="mailto:info@sravsdrive.com">info@sravsdrive.com</a>
+            </div>
+            <div class="contact-item">
+              <h4>Address</h4>
+              <p>123, Auto City, New Delhi</p>
+            </div>
+          </div>
+        </div>
+        <button class="pill-btn pill-btn--orange" onclick="alert('Message sent!')">
+          <span>Send Message</span>
+          <span class="pill-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>All rights reserved. Built with HTML &amp; CSS.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('scrollCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const TOTAL_FRAMES = 240;
+      const BASE_PATH = '../ezgif-frame-';
+      const frames = new Array(TOTAL_FRAMES);
+      const loaded = new Array(TOTAL_FRAMES).fill(false);
+
+      const frameSrc = (index) =>
+        `${BASE_PATH}${String(index + 1).padStart(3, '0')}.png`;
+
+      let targetFrame = 0;
+      let currentFrame = 0;
+      let lastRendered = -1;
+      let lastTime = performance.now();
+      let rafId = null;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const rawW = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const rawH = Math.max(1, Math.floor(window.innerHeight * dpr));
+        const capScale = Math.min(1, 1280 / Math.max(rawW, rawH));
+        const w = Math.max(1, Math.floor(rawW * capScale));
+        const h = Math.max(1, Math.floor(rawH * capScale));
+
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          lastRendered = -1;
+          scheduleRender();
+        }
+      }
+
+      function findNearestLoaded(index) {
+        if (loaded[index]) return frames[index];
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          if (index - offset >= 0 && loaded[index - offset]) return frames[index - offset];
+          if (index + offset < TOTAL_FRAMES && loaded[index + offset]) return frames[index + offset];
+        }
+        return null;
+      }
+
+      function drawCover(img, alpha) {
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih) return;
+
+        const scale = Math.max(cw / iw, ch / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (cw - dw) * 0.5;
+        const dy = (ch - dh) * 0.3;
+
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      function renderFrame(framePos) {
+        const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, framePos));
+        const baseIdx = Math.floor(clamped);
+        const nextIdx = Math.min(TOTAL_FRAMES - 1, baseIdx + 1);
+        const blend = clamped - baseIdx;
+
+        const baseImg = findNearestLoaded(baseIdx);
+        if (!baseImg) return;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        drawCover(baseImg, 1);
+
+        if (blend > 0.01 && nextIdx !== baseIdx && loaded[nextIdx]) {
+          drawCover(frames[nextIdx], blend);
+        }
+
+        ctx.globalAlpha = 1;
+        lastRendered = clamped;
+      }
+
+      function updateTargetFromScroll() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        targetFrame = prefersReducedMotion ? 0 : progress * (TOTAL_FRAMES - 1);
+        scheduleRender();
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        const diff = targetFrame - currentFrame;
+        if (Math.abs(diff) < 0.002) {
+          currentFrame = targetFrame;
+        } else {
+          const factor = 1 - Math.exp(-8.5 * dt);
+          currentFrame += diff * factor;
+        }
+
+        if (Math.abs(currentFrame - lastRendered) > 0.001) {
+          renderFrame(currentFrame);
+        }
+
+        if (Math.abs(targetFrame - currentFrame) >= 0.002) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function scheduleRender() {
+        if (rafId === null) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function buildLoadOrder() {
+        const order = [0];
+        const seen = new Set(order);
+        for (const stride of [16, 4, 1]) {
+          for (let i = 0; i < TOTAL_FRAMES; i += stride) {
+            if (!seen.has(i)) {
+              seen.add(i);
+              order.push(i);
+            }
+          }
+        }
+        return order;
+      }
+
+      function loadSingleFrame(index) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.decoding = 'async';
+          const finish = () => {
+            loaded[index] = true;
+            frames[index] = img;
+            if (index === 0 || Math.abs(index - Math.round(currentFrame)) <= 2) {
+              lastRendered = -1;
+              scheduleRender();
+            }
+            resolve();
+          };
+          img.onload = () => {
+            if (typeof img.decode === 'function') {
+              img.decode().then(finish, finish);
+            } else {
+              finish();
+            }
+          };
+          img.onerror = () => resolve();
+          img.src = frameSrc(index);
+        });
+      }
+
+      function preloadFrames() {
+        const queue = buildLoadOrder();
+        let cursor = 0;
+        const CONCURRENCY = 6;
+
+        async function worker() {
+          while (cursor < queue.length) {
+            const idx = queue[cursor++];
+            await loadSingleFrame(idx);
+          }
+        }
+
+        for (let w = 0; w < CONCURRENCY; w++) {
+          worker();
+        }
+      }
+
+      // Smooth reveal observer for sections/cards as you scroll
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        updateTargetFromScroll();
+      }, { passive: true });
+
+      resizeCanvas();
+      updateTargetFromScroll();
+      preloadFrames();
+    })();
+  </script>
+
+</body>
+</html>

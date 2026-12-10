@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sravanthi | Python Full Stack Developer</title>
+  <style>
+ 
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --primary: #22d3ee;
+      --primary-dark: #06b6d4;
+      --accent: #f97316;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(34, 211, 238, 0.2);
+      --shadow: 0 0 25px rgba(34, 211, 238, 0.35);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+   
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: var(--accent);
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 16px 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+   
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 80px;
+      background: radial-gradient(circle at top, rgba(34, 211, 238, 0.1) 0%, transparent 60%);
+    }
+
+    .hero img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      box-shadow: 0 0 40px 10px rgba(34, 211, 238, 0.4);
+      border: 4px solid var(--primary);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+   
+    section {
+      padding: 80px 0;
+    }
+
+    section:nth-child(even) {
+      background: rgba(30, 41, 59, 0.4);
+    }
+
+    
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    thead {
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--surface-2);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    tbody tr:hover {
+      background: var(--surface);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card img {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      object-fit: contain;
+    }
+
+    .skill-card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 95%;
+      border-radius: 999px;
+    }
+
+   
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-body h3 {
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-link:hover {
+      color: var(--primary);
+    }
+
+ 
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      text-align: center;
+    }
+
+    .contact-item h4 {
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-item p, .contact-item a {
+      color: var(--muted);
+    }
+
+    .contact-item a:hover {
+      color: var(--primary);
+    }
+
+    .btn-send {
+      display: block;
+      margin: 0 auto;
+      padding: 12px 32px;
+      background: var(--primary);
+      color: var(--bg);
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+   
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 24px;
+        background: var(--surface);
+        padding: 16px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+
+      .hero .btn {
+        display: block;
+        width: 80%;
+        margin: 12px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-flex">
+      <div class="logo">Srav<span>anthi</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</button>
+    </div>
+  </nav>
+
+ 
+  <section class="hero" id="home">
+    <div class="container">
+      <img src="D:\images\kjnlivf.png" alt="Sravanthi profile">
+      <h1>Hi, I'm <span>Sravanthi</span></h1>
+      <p>Python Full Stack Developer passionate about building dynamic, responsive web applications with clean code and modern technologies.</p>
+      <div>
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="D:\images\resume\Vallapu_Sravanthi_Resume-1.pdf" class="btn btn-outline" download>View Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="about-content">
+        <div>
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="About working" style="border-radius: var(--radius); box-shadow: var(--shadow);">
+        </div>
+        <div class="about-text">
+          <h2>Get to Know Me</h2>
+          <p>Hello! I'm a Python Full Stack Developer who loves creating dynamic and responsive web applications. I have knowledge of Python, Django, HTML, CSS, JavaScript, and SQL.</p>
+          <p>I am passionate about learning new technologies, writing clean code, and turning ideas into functional digital solutions.</p>
+          <a href="#projects" class="btn btn-primary">See My Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="academics">
+    <div class="container">
+      <h2 class="section-title">Academic <span>Details</span></h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>School/College</th>
+              <th>Year of Graduation</th>
+              <th>CGPA</th>
+              <th>Location/Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B.Tech</td>
+              <td>Sri Venkateswara Engineering College</td>
+              <td>2026</td>
+              <td>8.1</td>
+              <td>Suryapet, Telangana</td>
+            </tr>
+            <tr>
+              <td>Intermediate</td>
+              <td>TSRJC/Girls</td>
+              <td>2022</td>
+              <td>7.8</td>
+              <td>Nadigudem, Kodad</td>
+            </tr>
+            <tr>
+              <td>SSC</td>
+              <td>Robert-L-Robinson Memorial High School</td>
+              <td>2020</td>
+              <td>10</td>
+              <td>Madugulapalli, Miryalaguda</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 60px;">Projects During <span>B.Tech</span></h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Documents</th>
+              <th>Certificates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Drone and UAV Detection for Security Applications Using Deep Learning</td>
+              <td><a href="C:\Users\Sravanthi\Documents\Document data.pdf" class="card-link" target="_blank">📄 Document PDF</a></td>
+              <td><a href="C:\Users\Sravanthi\Documents\V SRAVS TRUE DRONE.pdf" class="card-link" target="_blank">🏆 Certificate</a></td>
+            </tr>
+            <tr>
+              <td>Milk Quality Analyzer Using Smart Sensors</td>
+              <td><a href="C:\Users\Sravanthi\Downloads\Milk Quality Monitoring Using IoT-DOC[1] EDITED (1).pdf" class="card-link" target="_blank">📄 Document PDF</a></td>
+              <td><a href="C:\Users\Sravanthi\Documents\V SRAVS TRUE.pdf" class="card-link" target="_blank">🏆 Certificate</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">What I Do <span>Best</span></h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>HTML</h3>
+          <div class="progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <p style="margin-top:8px; color: var(--muted);">100%</p>
+        </div>
+        <div class="skill-card">
+          <h3>CSS</h3>
+          <div class="progress"><div class="progress-bar" style="width: 95%;"></div></div>
+          <p style="margin-top:8px; color: var(--muted);">95%</p>
+        </div>
+        <div class="skill-card">
+          <h3>JavaScript</h3>
+          <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+          <p style="margin-top:8px; color: var(--muted);">90%</p>
+        </div>
+        <div class="skill-card">
+          <h3>Bootstrap</h3>
+          <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+          <p style="margin-top:8px; color: var(--muted);">90%</p>
+        </div>
+        <div class="skill-card">
+          <h3>Python</h3>
+          <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+          <p style="margin-top:8px; color: var(--muted);">90%</p>
+        </div>
+        <div class="skill-card">
+          <h3>SQL</h3>
+          <div class="progress"><div class="progress-bar" style="width: 100%;"></div></div>
+          <p style="margin-top:8px; color: var(--muted);">100%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">My <span>Projects</span></h2>
+      <p style="text-align:center; color:var(--muted); margin-bottom:40px;">Some of my recent work</p>
+      <div class="project-grid">
+        <div class="card">
+          <img src= "D:\images\travel the world.jpg" alt="Travel website">
+          <div class="card-body">
+            <h3>Travel Website</h3>
+            <p>A responsive travel website built using HTML, CSS, and JavaScript.</p>
+            <a href="D:\images\reavel.jpg" class="card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=600&h=400&q=80" alt="To-Do app">
+          <div class="card-body">
+            <h3>To-Do App</h3>
+            <p>A simple and interactive To-Do App to manage daily tasks efficiently.</p>
+            <a href="D:\images\todolist.jpg" class="card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="D:\images\assign4.jpeg" alt="Menu card">
+          <div class="card-body">
+            <h3>Menu Card</h3>
+            <p>Explore the menu and enjoy a memorable dining experience with every bite.</p>
+            <a href="D:\images\assign4.jpeg" class="card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="D:\images\music.jpg" alt="Music">
+          <div class="card-body">
+            <h3>Music</h3>
+            <p>Music is the universal art form of arranging sounds through elements like melody, rhythm, harmony, and timbre to express human emotions and cultural identity. </p>
+            <a href="D:\shri.html" class="card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="D:\images\login.jpg" alt="Music">
+          <div class="card-body">
+            <h3>Login Page</h3>
+            <p>A login page is a digital gateway where users enter credentials like a username and password to access a secure system, application, or website</p>
+            <a href="C:\Users\Sravanthi\Desktop\HTML\css assign 7.html" class="card-link">View Project →</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="C:\Users\Sravanthi\Desktop\assignment7.jpeg" alt="Music">
+          <div class="card-body">
+            <h3>cars</h3>
+            <p>The automotive market offers a vast ecosystem categorized by body types, price segments, and popular brands. In India, the market is primarily driven by leading manufacturers like Maruti Suzuki, Tata Motors, and Hyundai.</p>
+            <a href="C:\Users\Sravanthi\Desktop\assignment7.jpeg"class="card-link">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <h4>Contact Me</h4>
+          <p>+91 67428 79579</p>
+        </div>
+        <div class="contact-item">
+          <h4>Mail Me</h4>
+          <a href="mailto:info@sravsdrive.com">info@sravsdrive.com</a>
+        </div>
+        <div class="contact-item">
+          <h4>Address</h4>
+          <p>123, Auto City, New Delhi</p>
+        </div>
+      </div>
+      <button class="btn-send" onclick="alert('Message sent!')">Send Message</button>
+    </div>
+  </section>
+
+ 
+  <footer>
+    <p> All rights reserved. Built with HTML & CSS.</p>
+  </footer>
+
+</body>
+</html>
